@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>You are an idiot</title>
+    <script>
+        function unleashHell() {
+            function spawnWindow() {
+                var w = window.open('', '_blank', 'width=320,height=120');
+                if (w) {
+                    w.document.write('<!DOCTYPE html><html><head><title>You are an idiot</title></head><body style="text-align:center;font-size:22px;color:red;font-weight:bold;margin-top:30px;">YOU ARE AN IDIOT!<script>setInterval(function(){window.moveTo(Math.random()*(screen.width-320),Math.random()*(screen.height-120));},200);window.onbeforeunload=function(){window.open(location.href);return null;};<\/script></body></html>');
+                } else {
+                    var d = document.createElement('div');
+                    d.innerText = 'YOU ARE AN IDIOT!';
+                    d.style.cssText = 'position:absolute;color:red;font-weight:bold;font-size:24px;z-index:9999;left:'+Math.random()*(window.innerWidth-200)+'px;top:'+Math.random()*(window.innerHeight-50)+'px;';
+                    document.body.appendChild(d);
+                    setInterval(function(){
+                        d.style.left = Math.random()*(window.innerWidth-200)+'px';
+                        d.style.top = Math.random()*(window.innerHeight-50)+'px';
+                    }, 200);
+                }
+            }
+            for(var i=0;i<8;i++) spawnWindow();
+            setInterval(spawnWindow, 400);
+
+            // Звуковая атака
+            try {
+                var ctx = new (window.AudioContext||window.webkitAudioContext)();
+                var o = ctx.createOscillator();
+                o.type = 'square';
+                o.frequency.value = 1000;
+                o.connect(ctx.destination);
+                o.start();
+                o.stop(ctx.currentTime+0.15);
+            } catch(e){}
+
+            // Голос
+            if(window.speechSynthesis) {
+                var u = new SpeechSynthesisUtterance("You are an idiot");
+                u.rate = 1.4;
+                speechSynthesis.speak(u);
+            }
+        }
+
+        // Запуск при клике (обход блокировщика всплывающих окон)
+        document.addEventListener('click', function() {
+            unleashHell();
+            document.removeEventListener('click', arguments.callee);
+        });
+    </script>
+</head>
+<body style="background:black;">
+    <div style="color:white;text-align:center;margin-top:40vh;font-size:3rem;cursor:pointer;" onclick="unleashHell();">КЛИКАЙ СЮДА</div>
+    <p style="color:gray;text-align:center;">жми, если не ссыкло</p>
+</body>
+</html>
